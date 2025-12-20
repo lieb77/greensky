@@ -1,0 +1,7 @@
+@atproto-labs/did-resolver
+@atproto-labs/handle-resolver-node
+@atproto-labs/simple-store
+@atproto/did@atproto/jwk
+@atproto/jwk-jose
+@atproto/jwk-webcrypto
+@atproto/oauth-client@atproto/oauth-types
