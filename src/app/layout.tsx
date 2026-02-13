@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { Inter } from "next/font/google";
 import "./globals.css";
 
-import Profile from '~/components/Profile';
-import Sidebar from '~/components/Sidebar';
+import Profile from "~/components/Profile";
+import Sidebar from "~/components/Sidebar";
+import { getSession } from "~/lib/session";
+
+export const dynamic = "force-dynamic";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -12,14 +16,21 @@ export const metadata: Metadata = {
   description: "Like Blyesky, only Green",
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  const session = await getSession();
+  const did = session?.did ?? null;
+
   return (
     <html lang="en">
       <body className={`${inter.className} flex`}>
         <Sidebar />
         <div className="flex-grow bg-gray-100">
-					<Profile />
-					{children}
+          <Profile did={did} />
+          {children}
         </div>
       </body>
     </html>

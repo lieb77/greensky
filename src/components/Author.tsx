@@ -1,16 +1,23 @@
-// /componets/Author.tsx
+import Image from "next/image";
+import type { AuthorData } from "~/types";
 
-export function Author({data}){
-  return(
-    <div key={data.did} >
+interface AuthorProps {
+  data: AuthorData;
+}
+
+export function Author({ data }: AuthorProps) {
+  return (
+    <div key={data.did}>
       <h3>{data.displayName}</h3>
-      <img
-        src={data.avatar}
-        alt={data.handle}
-        className="h-12 w-12 rounded-full"
-      />
+      {data.avatar && (
+        <Image
+          src={data.avatar}
+          alt={data.handle}
+          width={48}
+          height={48}
+          className="h-12 w-12 rounded-full"
+        />
+      )}
     </div>
-  )
-
-
+  );
 }

@@ -13,7 +13,7 @@ export const nagent = new AtpAgent({
 });
 
 
-export function getBlobUrl(did, cid){
+export function getBlobUrl(did: string, cid: string): string {
   return "https://bsky.social/xrpc/com.atproto.sync.getBlob?did=" + did + "&cid=" + cid
 }
 

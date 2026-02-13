@@ -1,7 +1,4 @@
 module.exports = {
-    typescript: {
-        ignoreBuildErrors: true,
-    },
     images: {
     remotePatterns: [
       {
@@ -9,6 +6,20 @@ module.exports = {
         hostname: 'paullieberman.org',
         port: '',
         pathname: '/sites/default/files/**',
+        search: '',
+      },
+      {
+        protocol: 'https',
+        hostname: 'cdn.bsky.app',
+        port: '',
+        pathname: '/**',
+        search: '',
+      },
+      {
+        protocol: 'https',
+        hostname: 'bsky.social',
+        port: '',
+        pathname: '/**',
         search: '',
       },
     ],

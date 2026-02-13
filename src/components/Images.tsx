@@ -1,14 +1,25 @@
-// /components/Images
+import Image from "next/image";
+import type { ImageData } from "~/types";
 
-// import Image from '/next/image'
+interface ImagesProps {
+  images: ImageData[];
+}
 
-
-export function Images({images}) {
+export function Images({ images }: ImagesProps) {
   return (
-    <div key="images" >
-      {images.map(image =>
-        <img alt="Image" src={image.src} />
+    <div key="images" className="flex flex-wrap gap-2">
+      {images.map((image) =>
+          image.src && (
+            <Image
+              key={image.src}
+              alt={image.alt || "Image"}
+              src={image.src}
+              width={400}
+              height={400}
+              className="max-w-full h-auto"
+            />
+          )
       )}
     </div>
-  )
+  );
 }
