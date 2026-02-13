@@ -16,57 +16,66 @@ export default async function Profile() {
 
   const follows = await agent.getFollows({ actor: did, limit: 100 });
   const folks = follows.data.follows;
-    return (
-				<div className="grid gap-4">
-					<div className="grid grid-cols-2 gap-4 bg-gray-200 p-4">
-						<div className="bg-gray-300 p-2">    
-							 <h1>Followers</h1>
-									{people.map(person => 
-										<div key={person.did} className='warpme'>
-											<div className="flex flex-row items-center">        
-												{person.avatar && (
-													<Image
-														src={person.avatar}
-														alt={person.handle}
-														width={48}
-														height={48}
-														className="h-12 w-12 rounded-full"
-													/>
-												)}
-													<div className="ml-4">
-														<p className="text-lg font-medium">{person.displayName}</p>
-														<p>@{person.handle}</p>
-														<p>{person.description}</p>
-													</div>
-												</div>
-											</div> 
-									)}
-							</div>
-							
-							<div className="bg-gray-300 p-2">    
-							 <h1>Following</h1>
-									{folks.map(person => 
-										<div key={person.did} className='warpme'>
-											<div className="flex flex-row items-center">        
-												{person.avatar && (
-													<Image
-														src={person.avatar}
-														alt={person.handle}
-														width={48}
-														height={48}
-														className="h-12 w-12 rounded-full"
-													/>
-												)}
-													<div className="ml-4">
-														<p className="text-lg font-medium">{person.displayName}</p>
-														<p>@{person.handle}</p>
-														<p>{person.description}</p>
-													</div>
-												</div>
-											</div> 
-									)}
-							</div>
-					</div>			
-			</div>						     
+
+  const personCard =
+    "rounded-lg border border-gray-600 bg-gray-700/80 p-3 flex flex-row items-center gap-4";
+
+  return (
+    <div className="grid gap-4 p-4">
+      <h1 className="text-2xl font-bold text-gray-100">Profile</h1>
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="rounded-lg border border-gray-600 bg-gray-700/80 p-4">
+          <h2 className="mb-3 text-lg font-semibold text-gray-100">Followers</h2>
+          <div className="flex flex-col gap-3">
+            {people.map((person) => (
+              <div key={person.did} className={personCard}>
+                {person.avatar && (
+                  <Image
+                    src={person.avatar}
+                    alt={person.handle}
+                    width={48}
+                    height={48}
+                    className="h-12 w-12 rounded-full shrink-0"
+                  />
+                )}
+                <div className="min-w-0">
+                  <p className="font-medium text-gray-100">{person.displayName}</p>
+                  <p className="text-sm text-gray-400">@{person.handle}</p>
+                  {person.description && (
+                    <p className="mt-1 text-sm text-gray-300">{person.description}</p>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="rounded-lg border border-gray-600 bg-gray-700/80 p-4">
+          <h2 className="mb-3 text-lg font-semibold text-gray-100">Following</h2>
+          <div className="flex flex-col gap-3">
+            {folks.map((person) => (
+              <div key={person.did} className={personCard}>
+                {person.avatar && (
+                  <Image
+                    src={person.avatar}
+                    alt={person.handle}
+                    width={48}
+                    height={48}
+                    className="h-12 w-12 rounded-full shrink-0"
+                  />
+                )}
+                <div className="min-w-0">
+                  <p className="font-medium text-gray-100">{person.displayName}</p>
+                  <p className="text-sm text-gray-400">@{person.handle}</p>
+                  {person.description && (
+                    <p className="mt-1 text-sm text-gray-300">{person.description}</p>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }

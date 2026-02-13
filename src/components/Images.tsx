@@ -8,7 +8,8 @@ interface ImagesProps {
 export function Images({ images }: ImagesProps) {
   return (
     <div key="images" className="flex flex-wrap gap-2">
-      {images.map((image) =>
+      {images.map(
+        (image) =>
           image.src && (
             <Image
               key={image.src}
@@ -16,7 +17,7 @@ export function Images({ images }: ImagesProps) {
               src={image.src}
               width={400}
               height={400}
-              className="max-w-full h-auto"
+              className="max-w-full rounded-md object-cover"
             />
           )
       )}

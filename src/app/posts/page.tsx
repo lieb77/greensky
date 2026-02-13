@@ -20,16 +20,24 @@ export default async function Posts() {
 
   const myfeed = parsePostsData(data.feed);
   return (
-    <div className="grid gap-4">
-      <div className="bg-gray-100 p-4 place-items-center">
-        <h1 className="biggest">Posts</h1>
+    <div className="grid gap-4 p-4">
+      <h1 className="text-2xl font-bold text-gray-100">Posts</h1>
+      <div className="flex flex-col gap-4">
         {myfeed.map((post) => (
-          <div key={post.cid} className="warpme wide">
-            <p>{post.created}</p>
-            <p>{post.text}</p>
-            <p>{post.title}</p>
-            <p>
-              <Link target="_blank" rel="noopener noreferrer" className="oldstyle" href={post.uri}>
+          <div
+            key={post.cid}
+            className="rounded-lg border border-gray-600 bg-gray-700/80 p-4 w-full max-w-2xl"
+          >
+            <p className="text-sm text-gray-400">{post.created}</p>
+            <p className="mt-1 text-gray-100">{post.text}</p>
+            {post.title && <p className="mt-1 font-medium text-gray-200">{post.title}</p>}
+            <p className="mt-2">
+              <Link
+                target="_blank"
+                rel="noopener noreferrer"
+                href={post.uri}
+                className="text-blue-400 underline hover:text-blue-300"
+              >
                 {post.description}
               </Link>
             </p>
